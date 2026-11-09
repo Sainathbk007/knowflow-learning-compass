@@ -15,6 +15,8 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as LearnerDashboardRouteImport } from './routes/_learner.dashboard'
+import { Route as LearnerMaterialsIndexRouteImport } from './routes/_learner.materials.index'
+import { Route as LearnerMaterialsDocIdRouteImport } from './routes/_learner.materials.$docId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -45,6 +47,16 @@ const LearnerDashboardRoute = LearnerDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => LearnerRoute,
 } as any)
+const LearnerMaterialsIndexRoute = LearnerMaterialsIndexRouteImport.update({
+  id: '/materials/',
+  path: '/materials/',
+  getParentRoute: () => LearnerRoute,
+} as any)
+const LearnerMaterialsDocIdRoute = LearnerMaterialsDocIdRouteImport.update({
+  id: '/materials/$docId',
+  path: '/materials/$docId',
+  getParentRoute: () => LearnerRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -52,6 +64,8 @@ export interface FileRoutesByFullPath {
   '/onboarding': typeof OnboardingRoute
   '/register': typeof RegisterRoute
   '/dashboard': typeof LearnerDashboardRoute
+  '/materials/$docId': typeof LearnerMaterialsDocIdRoute
+  '/materials/': typeof LearnerMaterialsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -59,6 +73,8 @@ export interface FileRoutesByTo {
   '/onboarding': typeof OnboardingRoute
   '/register': typeof RegisterRoute
   '/dashboard': typeof LearnerDashboardRoute
+  '/materials/$docId': typeof LearnerMaterialsDocIdRoute
+  '/materials': typeof LearnerMaterialsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -68,12 +84,28 @@ export interface FileRoutesById {
   '/onboarding': typeof OnboardingRoute
   '/register': typeof RegisterRoute
   '/_learner/dashboard': typeof LearnerDashboardRoute
+  '/_learner/materials/$docId': typeof LearnerMaterialsDocIdRoute
+  '/_learner/materials/': typeof LearnerMaterialsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login' | '/onboarding' | '/register' | '/dashboard'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/onboarding'
+    | '/register'
+    | '/dashboard'
+    | '/materials/$docId'
+    | '/materials/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/onboarding' | '/register' | '/dashboard'
+  to:
+    | '/'
+    | '/login'
+    | '/onboarding'
+    | '/register'
+    | '/dashboard'
+    | '/materials/$docId'
+    | '/materials'
   id:
     | '__root__'
     | '/'
@@ -82,6 +114,8 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/register'
     | '/_learner/dashboard'
+    | '/_learner/materials/$docId'
+    | '/_learner/materials/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -136,15 +170,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnerDashboardRouteImport
       parentRoute: typeof LearnerRoute
     }
+    '/_learner/materials/': {
+      id: '/_learner/materials/'
+      path: '/materials'
+      fullPath: '/materials/'
+      preLoaderRoute: typeof LearnerMaterialsIndexRouteImport
+      parentRoute: typeof LearnerRoute
+    }
+    '/_learner/materials/$docId': {
+      id: '/_learner/materials/$docId'
+      path: '/materials/$docId'
+      fullPath: '/materials/$docId'
+      preLoaderRoute: typeof LearnerMaterialsDocIdRouteImport
+      parentRoute: typeof LearnerRoute
+    }
   }
 }
 
 interface LearnerRouteChildren {
   LearnerDashboardRoute: typeof LearnerDashboardRoute
+  LearnerMaterialsDocIdRoute: typeof LearnerMaterialsDocIdRoute
+  LearnerMaterialsIndexRoute: typeof LearnerMaterialsIndexRoute
 }
 
 const LearnerRouteChildren: LearnerRouteChildren = {
   LearnerDashboardRoute: LearnerDashboardRoute,
+  LearnerMaterialsDocIdRoute: LearnerMaterialsDocIdRoute,
+  LearnerMaterialsIndexRoute: LearnerMaterialsIndexRoute,
 }
 
 const LearnerRouteWithChildren =
