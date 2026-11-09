@@ -14,8 +14,11 @@ import { Route as LearnerRouteImport } from './routes/_learner'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as RegisterRouteImport } from './routes/register'
+import { Route as LearnerCompetenciesRouteImport } from './routes/_learner.competencies'
 import { Route as LearnerDashboardRouteImport } from './routes/_learner.dashboard'
+import { Route as LearnerPlanRouteImport } from './routes/_learner.plan'
 import { Route as LearnerPracticeRouteImport } from './routes/_learner.practice'
+import { Route as LearnerSettingsRouteImport } from './routes/_learner.settings'
 import { Route as LearnerStudioRouteImport } from './routes/_learner.studio'
 import { Route as LearnerTutorRouteImport } from './routes/_learner.tutor'
 import { Route as LearnerMaterialsIndexRouteImport } from './routes/_learner.materials.index'
@@ -45,14 +48,29 @@ const RegisterRoute = RegisterRouteImport.update({
   path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnerCompetenciesRoute = LearnerCompetenciesRouteImport.update({
+  id: '/competencies',
+  path: '/competencies',
+  getParentRoute: () => LearnerRoute,
+} as any)
 const LearnerDashboardRoute = LearnerDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
   getParentRoute: () => LearnerRoute,
 } as any)
+const LearnerPlanRoute = LearnerPlanRouteImport.update({
+  id: '/plan',
+  path: '/plan',
+  getParentRoute: () => LearnerRoute,
+} as any)
 const LearnerPracticeRoute = LearnerPracticeRouteImport.update({
   id: '/practice',
   path: '/practice',
+  getParentRoute: () => LearnerRoute,
+} as any)
+const LearnerSettingsRoute = LearnerSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => LearnerRoute,
 } as any)
 const LearnerStudioRoute = LearnerStudioRouteImport.update({
@@ -81,8 +99,11 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/onboarding': typeof OnboardingRoute
   '/register': typeof RegisterRoute
+  '/competencies': typeof LearnerCompetenciesRoute
   '/dashboard': typeof LearnerDashboardRoute
+  '/plan': typeof LearnerPlanRoute
   '/practice': typeof LearnerPracticeRoute
+  '/settings': typeof LearnerSettingsRoute
   '/studio': typeof LearnerStudioRoute
   '/tutor': typeof LearnerTutorRoute
   '/materials/$docId': typeof LearnerMaterialsDocIdRoute
@@ -93,8 +114,11 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/onboarding': typeof OnboardingRoute
   '/register': typeof RegisterRoute
+  '/competencies': typeof LearnerCompetenciesRoute
   '/dashboard': typeof LearnerDashboardRoute
+  '/plan': typeof LearnerPlanRoute
   '/practice': typeof LearnerPracticeRoute
+  '/settings': typeof LearnerSettingsRoute
   '/studio': typeof LearnerStudioRoute
   '/tutor': typeof LearnerTutorRoute
   '/materials/$docId': typeof LearnerMaterialsDocIdRoute
@@ -107,8 +131,11 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/onboarding': typeof OnboardingRoute
   '/register': typeof RegisterRoute
+  '/_learner/competencies': typeof LearnerCompetenciesRoute
   '/_learner/dashboard': typeof LearnerDashboardRoute
+  '/_learner/plan': typeof LearnerPlanRoute
   '/_learner/practice': typeof LearnerPracticeRoute
+  '/_learner/settings': typeof LearnerSettingsRoute
   '/_learner/studio': typeof LearnerStudioRoute
   '/_learner/tutor': typeof LearnerTutorRoute
   '/_learner/materials/$docId': typeof LearnerMaterialsDocIdRoute
@@ -121,8 +148,11 @@ export interface FileRouteTypes {
     | '/login'
     | '/onboarding'
     | '/register'
+    | '/competencies'
     | '/dashboard'
+    | '/plan'
     | '/practice'
+    | '/settings'
     | '/studio'
     | '/tutor'
     | '/materials/$docId'
@@ -133,8 +163,11 @@ export interface FileRouteTypes {
     | '/login'
     | '/onboarding'
     | '/register'
+    | '/competencies'
     | '/dashboard'
+    | '/plan'
     | '/practice'
+    | '/settings'
     | '/studio'
     | '/tutor'
     | '/materials/$docId'
@@ -146,8 +179,11 @@ export interface FileRouteTypes {
     | '/login'
     | '/onboarding'
     | '/register'
+    | '/_learner/competencies'
     | '/_learner/dashboard'
+    | '/_learner/plan'
     | '/_learner/practice'
+    | '/_learner/settings'
     | '/_learner/studio'
     | '/_learner/tutor'
     | '/_learner/materials/$docId'
@@ -199,6 +235,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_learner/competencies': {
+      id: '/_learner/competencies'
+      path: '/competencies'
+      fullPath: '/competencies'
+      preLoaderRoute: typeof LearnerCompetenciesRouteImport
+      parentRoute: typeof LearnerRoute
+    }
     '/_learner/dashboard': {
       id: '/_learner/dashboard'
       path: '/dashboard'
@@ -206,11 +249,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnerDashboardRouteImport
       parentRoute: typeof LearnerRoute
     }
+    '/_learner/plan': {
+      id: '/_learner/plan'
+      path: '/plan'
+      fullPath: '/plan'
+      preLoaderRoute: typeof LearnerPlanRouteImport
+      parentRoute: typeof LearnerRoute
+    }
     '/_learner/practice': {
       id: '/_learner/practice'
       path: '/practice'
       fullPath: '/practice'
       preLoaderRoute: typeof LearnerPracticeRouteImport
+      parentRoute: typeof LearnerRoute
+    }
+    '/_learner/settings': {
+      id: '/_learner/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof LearnerSettingsRouteImport
       parentRoute: typeof LearnerRoute
     }
     '/_learner/studio': {
@@ -245,8 +302,11 @@ declare module '@tanstack/react-router' {
 }
 
 interface LearnerRouteChildren {
+  LearnerCompetenciesRoute: typeof LearnerCompetenciesRoute
   LearnerDashboardRoute: typeof LearnerDashboardRoute
+  LearnerPlanRoute: typeof LearnerPlanRoute
   LearnerPracticeRoute: typeof LearnerPracticeRoute
+  LearnerSettingsRoute: typeof LearnerSettingsRoute
   LearnerStudioRoute: typeof LearnerStudioRoute
   LearnerTutorRoute: typeof LearnerTutorRoute
   LearnerMaterialsDocIdRoute: typeof LearnerMaterialsDocIdRoute
@@ -254,8 +314,11 @@ interface LearnerRouteChildren {
 }
 
 const LearnerRouteChildren: LearnerRouteChildren = {
+  LearnerCompetenciesRoute: LearnerCompetenciesRoute,
   LearnerDashboardRoute: LearnerDashboardRoute,
+  LearnerPlanRoute: LearnerPlanRoute,
   LearnerPracticeRoute: LearnerPracticeRoute,
+  LearnerSettingsRoute: LearnerSettingsRoute,
   LearnerStudioRoute: LearnerStudioRoute,
   LearnerTutorRoute: LearnerTutorRoute,
   LearnerMaterialsDocIdRoute: LearnerMaterialsDocIdRoute,
