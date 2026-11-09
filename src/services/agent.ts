@@ -164,7 +164,7 @@ export async function generateContent(cfg: ContentConfig): Promise<string> {
     case "Flashcards":
       return `${header}\n${bullets.map((b, i) => `Card ${i + 1}\nQ: ${b.split(":")[0]} of ${t}?\nA: ${b.split(":").slice(1).join(":").trim()}`).join("\n\n")}`;
     case "FAQs":
-      return `${header}\n${bullets.map((b) => `Q: What should I know about the ${b.split(":")[0].toLowerCase()}?\nA: ${b.split(":").slice(1).join(":").trim()}`).join("\n\n")}`;
+      return `${header}\n${bullets.map((b) => `Q: What should I know about the ${(b.split(":")[0] ?? "").toLowerCase()}?\nA: ${b.split(":").slice(1).join(":").trim()}`).join("\n\n")}`;
     case "Question bank":
       return `${header}\n${[1, 2, 3, 4, 5].slice(0, 3 + extra).map((n) => `${n}. (${n % 2 ? "MCQ" : "Short answer"}) Explain a key property of ${t} with an example.`).join("\n")}`;
     case "Presentation outline":
