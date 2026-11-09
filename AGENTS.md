@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Learner pages live under the pathless `_learner` layout (sidebar, topbar, agent panel); `/` redirects to `/dashboard`. Why: one shared shell, no duplicate "/" claimant.
+- All AI behaviour goes through `src/services/agent.ts` (mock implementations today); UI must label mock output as demo/sample. Why: swap in a real backend without touching pages.
+- Shared app state (materials, tasks, profile, notifications, agent runs) lives in `src/lib/store.tsx`, persisted to localStorage after hydration. Why: frontend-only prototype with no backend.
