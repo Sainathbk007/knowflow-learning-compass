@@ -15,6 +15,8 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as LearnerDashboardRouteImport } from './routes/_learner.dashboard'
+import { Route as LearnerPracticeRouteImport } from './routes/_learner.practice'
+import { Route as LearnerStudioRouteImport } from './routes/_learner.studio'
 import { Route as LearnerTutorRouteImport } from './routes/_learner.tutor'
 import { Route as LearnerMaterialsIndexRouteImport } from './routes/_learner.materials.index'
 import { Route as LearnerMaterialsDocIdRouteImport } from './routes/_learner.materials.$docId'
@@ -48,6 +50,16 @@ const LearnerDashboardRoute = LearnerDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => LearnerRoute,
 } as any)
+const LearnerPracticeRoute = LearnerPracticeRouteImport.update({
+  id: '/practice',
+  path: '/practice',
+  getParentRoute: () => LearnerRoute,
+} as any)
+const LearnerStudioRoute = LearnerStudioRouteImport.update({
+  id: '/studio',
+  path: '/studio',
+  getParentRoute: () => LearnerRoute,
+} as any)
 const LearnerTutorRoute = LearnerTutorRouteImport.update({
   id: '/tutor',
   path: '/tutor',
@@ -70,6 +82,8 @@ export interface FileRoutesByFullPath {
   '/onboarding': typeof OnboardingRoute
   '/register': typeof RegisterRoute
   '/dashboard': typeof LearnerDashboardRoute
+  '/practice': typeof LearnerPracticeRoute
+  '/studio': typeof LearnerStudioRoute
   '/tutor': typeof LearnerTutorRoute
   '/materials/$docId': typeof LearnerMaterialsDocIdRoute
   '/materials/': typeof LearnerMaterialsIndexRoute
@@ -80,6 +94,8 @@ export interface FileRoutesByTo {
   '/onboarding': typeof OnboardingRoute
   '/register': typeof RegisterRoute
   '/dashboard': typeof LearnerDashboardRoute
+  '/practice': typeof LearnerPracticeRoute
+  '/studio': typeof LearnerStudioRoute
   '/tutor': typeof LearnerTutorRoute
   '/materials/$docId': typeof LearnerMaterialsDocIdRoute
   '/materials': typeof LearnerMaterialsIndexRoute
@@ -92,6 +108,8 @@ export interface FileRoutesById {
   '/onboarding': typeof OnboardingRoute
   '/register': typeof RegisterRoute
   '/_learner/dashboard': typeof LearnerDashboardRoute
+  '/_learner/practice': typeof LearnerPracticeRoute
+  '/_learner/studio': typeof LearnerStudioRoute
   '/_learner/tutor': typeof LearnerTutorRoute
   '/_learner/materials/$docId': typeof LearnerMaterialsDocIdRoute
   '/_learner/materials/': typeof LearnerMaterialsIndexRoute
@@ -104,6 +122,8 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/register'
     | '/dashboard'
+    | '/practice'
+    | '/studio'
     | '/tutor'
     | '/materials/$docId'
     | '/materials/'
@@ -114,6 +134,8 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/register'
     | '/dashboard'
+    | '/practice'
+    | '/studio'
     | '/tutor'
     | '/materials/$docId'
     | '/materials'
@@ -125,6 +147,8 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/register'
     | '/_learner/dashboard'
+    | '/_learner/practice'
+    | '/_learner/studio'
     | '/_learner/tutor'
     | '/_learner/materials/$docId'
     | '/_learner/materials/'
@@ -182,6 +206,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnerDashboardRouteImport
       parentRoute: typeof LearnerRoute
     }
+    '/_learner/practice': {
+      id: '/_learner/practice'
+      path: '/practice'
+      fullPath: '/practice'
+      preLoaderRoute: typeof LearnerPracticeRouteImport
+      parentRoute: typeof LearnerRoute
+    }
+    '/_learner/studio': {
+      id: '/_learner/studio'
+      path: '/studio'
+      fullPath: '/studio'
+      preLoaderRoute: typeof LearnerStudioRouteImport
+      parentRoute: typeof LearnerRoute
+    }
     '/_learner/tutor': {
       id: '/_learner/tutor'
       path: '/tutor'
@@ -208,6 +246,8 @@ declare module '@tanstack/react-router' {
 
 interface LearnerRouteChildren {
   LearnerDashboardRoute: typeof LearnerDashboardRoute
+  LearnerPracticeRoute: typeof LearnerPracticeRoute
+  LearnerStudioRoute: typeof LearnerStudioRoute
   LearnerTutorRoute: typeof LearnerTutorRoute
   LearnerMaterialsDocIdRoute: typeof LearnerMaterialsDocIdRoute
   LearnerMaterialsIndexRoute: typeof LearnerMaterialsIndexRoute
@@ -215,6 +255,8 @@ interface LearnerRouteChildren {
 
 const LearnerRouteChildren: LearnerRouteChildren = {
   LearnerDashboardRoute: LearnerDashboardRoute,
+  LearnerPracticeRoute: LearnerPracticeRoute,
+  LearnerStudioRoute: LearnerStudioRoute,
   LearnerTutorRoute: LearnerTutorRoute,
   LearnerMaterialsDocIdRoute: LearnerMaterialsDocIdRoute,
   LearnerMaterialsIndexRoute: LearnerMaterialsIndexRoute,
