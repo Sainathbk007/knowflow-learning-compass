@@ -109,9 +109,9 @@ function TutorPage() {
   return (
     <>
       <PageHeader title="AI Tutor" description="Ask anything about your materials. Answers are grounded in your documents and cite the page they came from." />
-      <div className="grid gap-4 lg:h-[calc(100vh-13rem)] lg:min-h-[560px] lg:grid-cols-[240px_1fr] xl:grid-cols-[240px_1fr_280px]">
+      <div className="grid gap-4 xl:h-[calc(100vh-13rem)] xl:min-h-[560px] lg:grid-cols-[240px_1fr] xl:grid-cols-[240px_1fr_280px]">
         {/* History */}
-        <aside className="card-surface hidden flex-col overflow-hidden lg:flex" aria-label="Conversation history">
+        <aside className="card-surface hidden flex-col overflow-hidden lg:flex lg:h-[70vh] xl:h-auto" aria-label="Conversation history">
           <div className="border-b p-3">
             <Button onClick={newChat} variant="outline" className="w-full justify-start">
               <MessageSquarePlus className="size-4" /> New conversation
@@ -135,7 +135,7 @@ function TutorPage() {
         </aside>
 
         {/* Chat */}
-        <section className="card-surface flex min-h-[560px] flex-col overflow-hidden lg:min-h-0" aria-label="Chat">
+        <section className="card-surface flex h-[70vh] min-h-[520px] flex-col overflow-hidden xl:h-auto xl:min-h-0" aria-label="Chat">
           <div className="flex flex-wrap items-center gap-3 border-b px-4 py-3">
             <AgentAvatar working={pending} />
             <div className="min-w-0 flex-1">
@@ -222,7 +222,7 @@ function TutorPage() {
         </section>
 
         {/* Sources */}
-        <aside className="card-surface flex flex-col overflow-hidden xl:flex" aria-label="Source references">
+        <aside className="card-surface flex flex-col overflow-hidden lg:col-span-2 xl:col-span-1" aria-label="Source references">
           <div className="border-b px-4 py-3">
             <div className="text-sm font-semibold text-foreground">Sources</div>
             <div className="text-xs text-muted-foreground">Passages used in this conversation</div>
