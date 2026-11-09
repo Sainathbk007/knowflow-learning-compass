@@ -86,7 +86,7 @@ function PlanPage() {
         </div>
         <div className="space-y-6">
           <SectionCard title={`Week ${week} goals`} description={`≈ ${Math.round(minutes / 60 * 10) / 10} h of study`}>
-            <ul className="list-disc space-y-1.5 pl-5 text-sm text-foreground">{GOALS[week].map((g) => <li key={g}>{g}</li>)}</ul>
+            <ul className="list-disc space-y-1.5 pl-5 text-sm text-foreground">{(GOALS[week] ?? []).map((g) => <li key={g}>{g}</li>)}</ul>
           </SectionCard>
           <SectionCard title="Recommended topics">
             <div className="flex flex-wrap gap-1.5">

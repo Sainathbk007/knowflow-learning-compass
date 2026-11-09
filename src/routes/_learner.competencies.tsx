@@ -79,7 +79,7 @@ function CompetenciesPage() {
               {heatmap.subjects.map((sub, i) => (
                 <tr key={sub}>
                   <th className="pr-2 text-left font-semibold text-foreground">{sub}</th>
-                  {heatmap.values[i].map((v, j) => (
+                  {(heatmap.values[i] ?? []).map((v, j) => (
                     <td key={j} className="h-10 rounded-md text-center font-semibold" style={{ background: `color-mix(in oklab, var(--color-primary) ${Math.round(v * 0.85)}%, var(--color-card))`, color: v > 60 ? "var(--color-primary-foreground)" : "var(--color-foreground)" }}>
                       {v}
                     </td>

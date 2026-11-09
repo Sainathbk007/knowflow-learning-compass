@@ -19,7 +19,7 @@ const TYPES: { id: QuestionType; label: string }[] = [
   { id: "long", label: "Long answer" },
 ];
 
-export function QuizSetup({ defaultSubject, onStart }: { defaultSubject?: string; onStart: (cfg: QuizConfig) => void }) {
+export function QuizSetup({ defaultSubject, onStart }: { defaultSubject?: string | undefined; onStart: (cfg: QuizConfig) => void }) {
   const { quizHistory } = useStore();
   const [subject, setSubject] = useState<string>(defaultSubject && (SUBJECTS as readonly string[]).includes(defaultSubject) ? defaultSubject : SUBJECTS[0]);
   const [difficulty, setDifficulty] = useState<Difficulty>("Intermediate");
@@ -62,7 +62,7 @@ export function QuizSetup({ defaultSubject, onStart }: { defaultSubject?: string
               <Label>Number of questions</Label>
               <span className="text-sm font-semibold text-primary">{count}</span>
             </div>
-            <Slider min={1} max={10} step={1} value={[count]} onValueChange={([v]) => setCount(v)} aria-label="Number of questions" />
+            <Slider min={1} max={10} step={1} value={[count]} onValueChange={(v) => setCount(v[0] ?? 5)} aria-label="Number of questions" />
           </div>
           <div className="space-y-2 sm:col-span-2">
             <Label>Question types</Label>

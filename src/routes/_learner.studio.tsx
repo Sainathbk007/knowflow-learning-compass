@@ -35,9 +35,9 @@ import { cn } from "@/lib/utils";
 import { CONTENT_FORMATS, generateContent, type ContentConfig, type ContentFormat } from "@/services/agent";
 
 export const Route = createFileRoute("/_learner/studio")({
-  validateSearch: (s: Record<string, unknown>): { doc?: string; topic?: string } => ({
-    doc: typeof s.doc === "string" ? s.doc : undefined,
-    topic: typeof s.topic === "string" ? s.topic : undefined,
+  validateSearch: (s: Record<string, unknown>): { doc?: string | undefined; topic?: string | undefined } => ({
+    doc: typeof s["doc"] === "string" ? s["doc"] : undefined,
+    topic: typeof s["topic"] === "string" ? s["topic"] : undefined,
   }),
   head: () => pageHead("Content Studio", "Turn your materials into summaries, notes, flashcards, FAQs, question banks and more."),
   component: StudioPage,
@@ -75,7 +75,10 @@ function StudioPage() {
   const [copied, setCopied] = useState(false);
 
   const generate = async () => {
-    if (!doc) return toast.error("Choose a source document first.");
+    if (!doc) {
+      toast.error("Choose a source document first.");
+      return;
+    }
     setGenerating(true);
     const agent = runAgent(`Generating learning content`, "Content generation", [
       `Retrieving passages on “${topic || doc.topics[0]}”`,

@@ -20,12 +20,12 @@ function RegisterPage() {
   const navigate = useNavigate();
   const { updateProfile } = useStore();
   const [form, setForm] = useState({ name: "", email: "", password: "", agree: false });
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<Partial<Record<"name" | "email" | "password" | "agree", string>>>({});
   const [loading, setLoading] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const errs: Record<string, string> = {};
+    const errs: Partial<Record<"name" | "email" | "password" | "agree", string>> = {};
     if (form.name.trim().length < 2) errs.name = "Enter your full name.";
     if (!/^\S+@\S+\.\S+$/.test(form.email)) errs.email = "Enter a valid email address.";
     if (form.password.length < 8) errs.password = "Use at least 8 characters.";

@@ -135,7 +135,7 @@ function OnboardingPage() {
               <h1 className="text-xl font-bold text-foreground">How much time can you study each day?</h1>
               <p className="mt-1 text-sm text-muted-foreground">You can change this anytime in settings.</p>
               <div className="mt-8 text-center text-4xl font-bold text-primary">{minutes} min</div>
-              <Slider className="mt-6" min={15} max={180} step={15} value={[minutes]} onValueChange={([v]) => setMinutes(v)} aria-label="Daily study target in minutes" />
+              <Slider className="mt-6" min={15} max={180} step={15} value={[minutes]} onValueChange={(v) => setMinutes(v[0] ?? 60)} aria-label="Daily study target in minutes" />
               <div className="mt-2 flex justify-between text-xs text-muted-foreground"><span>15 min</span><span>3 hours</span></div>
             </>
           )}

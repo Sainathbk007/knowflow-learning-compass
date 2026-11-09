@@ -24,7 +24,7 @@ export function QuizRunner({
   const [idx, setIdx] = useState(0);
   const [answers, setAnswers] = useState<Record<string, QuizAnswer>>({});
   const [confirm, setConfirm] = useState(false);
-  const q = questions[idx];
+  const q = questions[idx] as QuizQuestion;
   const isAnswered = (qq: QuizQuestion) => answers[qq.id] !== undefined && answers[qq.id] !== "";
   const answered = questions.filter(isAnswered).length;
   const setAnswer = (v: QuizAnswer) => setAnswers((a) => ({ ...a, [q.id]: v }));

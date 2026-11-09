@@ -111,9 +111,9 @@ export async function askTutor(
 
   let content = base.content;
   if (match && opts.mode === "simple") {
-    content = `**In simple terms:** think of it like a set of Russian nesting dolls — you keep opening a smaller one until you reach the smallest, then work your way back out.\n\n${base.content.split("\n\n")[0]}`;
+    content = `**In simple terms:** think of it like a set of Russian nesting dolls — you keep opening a smaller one until you reach the smallest, then work your way back out.\n\n${base.content.split("\n\n")[0] ?? ""}`;
   } else if (match && opts.mode === "examples") {
-    content = `Here are two everyday examples:\n\n1. **Folders inside folders** — counting all files means counting files here plus files in each sub-folder.\n2. **A queue at a ticket counter** — each step serves one person and the line gets shorter until it's empty.\n\n${base.content.split("\n\n").slice(-1)[0]}`;
+    content = `Here are two everyday examples:\n\n1. **Folders inside folders** — counting all files means counting files here plus files in each sub-folder.\n2. **A queue at a ticket counter** — each step serves one person and the line gets shorter until it's empty.\n\n${base.content.split("\n\n").slice(-1)[0] ?? ""}`;
   } else if (match && opts.mode === "practice") {
     content =
       "Try these practice questions:\n\n1. What is the purpose of a base case?\n2. Trace `factorial(4)` step by step.\n3. Rewrite a recursive function as a loop — what changes?\n\nOpen **Practice & Assessments** to take a scored quiz on this topic.";

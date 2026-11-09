@@ -16,9 +16,9 @@ import type { Citation, Conversation } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_learner/tutor")({
-  validateSearch: (s: Record<string, unknown>): { doc?: string; topic?: string } => ({
-    doc: typeof s.doc === "string" ? s.doc : undefined,
-    topic: typeof s.topic === "string" ? s.topic : undefined,
+  validateSearch: (s: Record<string, unknown>): { doc?: string | undefined; topic?: string | undefined } => ({
+    doc: typeof s["doc"] === "string" ? s["doc"] : undefined,
+    topic: typeof s["topic"] === "string" ? s["topic"] : undefined,
   }),
   head: () => pageHead("AI Tutor", "Ask questions about your study materials and get explanations cited to the exact page."),
   component: TutorPage,
@@ -39,8 +39,8 @@ function TutorPage() {
   const scope = ready.find((m) => m.id === docId) ?? null;
 
   const [conversations, setConversations] = useState<Conversation[]>(initialConversations);
-  const [activeId, setActiveId] = useState(initialConversations[0].id);
-  const { messages, setMessages, send, pending } = useTutorChat(initialConversations[0].messages, scope);
+  const [activeId, setActiveId] = useState((initialConversations[0] as Conversation).id);
+  const { messages, setMessages, send, pending } = useTutorChat((initialConversations[0] as Conversation).messages, scope);
   const [text, setText] = useState("");
 
   // Keep the conversation list in sync with the active thread.

@@ -13,8 +13,8 @@ import type { QuizAnswer, QuizQuestion, QuizResult } from "@/lib/types";
 import { evaluateQuiz, generateQuiz, type QuizConfig } from "@/services/agent";
 
 export const Route = createFileRoute("/_learner/practice")({
-  validateSearch: (s: Record<string, unknown>): { subject?: string } => ({
-    subject: typeof s.subject === "string" ? s.subject : undefined,
+  validateSearch: (s: Record<string, unknown>): { subject?: string | undefined } => ({
+    subject: typeof s["subject"] === "string" ? s["subject"] : undefined,
   }),
   head: () => pageHead("Practice & Assessments", "Generate adaptive quizzes, answer questions and see topic-wise results with explanations."),
   component: PracticePage,
