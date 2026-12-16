@@ -1,13 +1,16 @@
-export function pageHead(title: string, description: string) {
-  const full = `${title} · Know Flow AI`;
-  return {
-    meta: [
-      { title: full },
-      { name: "description", content: description },
-      { property: "og:title", content: full },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  };
+import { useEffect } from "react";
+
+function setMetaTag(selector: string, content: string) {
+  const el = document.querySelector(selector);
+  if (el) el.setAttribute("content", content);
+}
+
+export function usePageMeta(title: string, description: string) {
+  useEffect(() => {
+    const full = `${title} · Know Flow AI`;
+    document.title = full;
+    setMetaTag('meta[name="description"]', description);
+    setMetaTag('meta[property="og:title"]', full);
+    setMetaTag('meta[property="og:description"]', description);
+  }, [title, description]);
 }

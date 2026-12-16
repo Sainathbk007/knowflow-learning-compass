@@ -1,4 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { TrendingDown, TrendingUp } from "lucide-react";
 import {
   Bar,
@@ -20,17 +19,13 @@ import {
 import { MasteryBar, PageHeader, ProgressRing, SampleBadge, SectionCard } from "@/components/common";
 import { assessmentTrend, heatmap, improvementHistory, prePost, sampleStats, subjectMastery, topicMastery } from "@/data/mock";
 import { masteryLevel, shortDate } from "@/lib/format";
-import { pageHead } from "@/lib/seo";
-
-export const Route = createFileRoute("/_learner/competencies")({
-  head: () => pageHead("My Competencies", "Topic mastery, knowledge gaps, assessment trends and pre/post-test comparisons."),
-  component: CompetenciesPage,
-});
+import { usePageMeta } from "@/lib/seo";
 
 const tip = { background: "var(--color-popover)", border: "1px solid var(--color-border)", borderRadius: 8, fontSize: 12 };
 const axis = { fontSize: 12, fill: "var(--color-muted-foreground)" };
 
-function CompetenciesPage() {
+export function CompetenciesPage() {
+  usePageMeta("My Competencies", "Topic mastery, knowledge gaps, assessment trends and pre/post-test comparisons.");
   const groups = (["Strong", "Developing", "Weak"] as const).map((g) => ({ g, items: topicMastery.filter((t) => masteryLevel(t.mastery) === g) }));
   return (
     <>

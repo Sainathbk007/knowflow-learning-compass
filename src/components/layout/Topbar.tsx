@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import { useNavigate } from "@tanstack/react-router";
+import { useNavigate } from "react-router-dom";
 import { FileText, LogOut, Search, Settings, Sparkles, Hash, LayoutGrid } from "lucide-react";
 
 import { AgentStatusChip } from "@/components/agent/Agent";
@@ -41,9 +41,9 @@ function GlobalSearch() {
     setOpen(false);
     setQ("");
     inputRef.current?.blur();
-    if (r.kind === "page") void navigate({ to: r.to });
-    else if (r.kind === "material") void navigate({ to: "/materials/$docId", params: { docId: r.id } });
-    else void navigate({ to: "/tutor", search: { topic: r.label } });
+    if (r.kind === "page") navigate(r.to);
+    else if (r.kind === "material") navigate(`/materials/${r.id}`);
+    else navigate(`/tutor?topic=${encodeURIComponent(r.label)}`);
   };
 
   const icon = (k: Result["kind"]) => (k === "page" ? LayoutGrid : k === "material" ? FileText : Hash);
@@ -143,10 +143,10 @@ export function Topbar() {
               <div className="text-xs font-normal text-muted-foreground">{profile.email}</div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onSelect={() => void navigate({ to: "/settings" })}>
+            <DropdownMenuItem onSelect={() => navigate("/settings")}>
               <Settings className="size-4" /> Profile & Settings
             </DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => void navigate({ to: "/login" })}>
+            <DropdownMenuItem onSelect={() => navigate("/login")}>
               <LogOut className="size-4" /> Sign out
             </DropdownMenuItem>
           </DropdownMenuContent>

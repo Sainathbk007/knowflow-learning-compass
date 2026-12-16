@@ -1,4 +1,4 @@
-import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   BarChart3,
   BookOpenCheck,
@@ -46,7 +46,7 @@ export function AppSidebar() {
   const { profile, tasks } = useStore();
   const { setOpenMobile, isMobile } = useSidebar();
   const navigate = useNavigate();
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const { pathname } = useLocation();
   const isActive = (url: string) => pathname === url || pathname.startsWith(`${url}/`);
   const pendingToday = tasks.filter((t) => !t.done && t.week === 1).length;
 
@@ -113,10 +113,10 @@ export function AppSidebar() {
           <DropdownMenuContent side="top" align="start" className="w-56">
             <DropdownMenuLabel className="text-xs text-muted-foreground">Signed in as {profile.name}</DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onSelect={() => void navigate({ to: "/settings" })}>
+            <DropdownMenuItem onSelect={() => navigate("/settings")}>
               <Settings className="size-4" /> Profile & Settings
             </DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => void navigate({ to: "/login" })}>
+            <DropdownMenuItem onSelect={() => navigate("/login")}>
               <LogOut className="size-4" /> Sign out
             </DropdownMenuItem>
           </DropdownMenuContent>

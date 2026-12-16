@@ -1,4 +1,4 @@
-import { useNavigate } from "@tanstack/react-router";
+import { useNavigate } from "react-router-dom";
 import { Bell, BellOff, CalendarCheck, ClipboardCheck, FileCheck2, Sparkles, X } from "lucide-react";
 
 import { TimeAgo } from "@/components/common";
@@ -59,7 +59,7 @@ export function NotificationsPanel() {
                     className="min-w-0 flex-1 text-left"
                     onClick={() => {
                       markNotificationRead(n.id);
-                      if (n.link) void navigate({ to: n.link });
+                      if (n.link) navigate(n.link);
                     }}
                   >
                     <div className="flex items-center gap-2 text-sm font-semibold text-foreground">

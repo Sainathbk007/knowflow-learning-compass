@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import { RefreshCw, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 
@@ -8,15 +8,10 @@ import { PageHeader, PriorityBadge, SectionCard, TimeAgo } from "@/components/co
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Progress } from "@/components/ui/progress";
+import { usePageMeta } from "@/lib/seo";
 import { useStore } from "@/lib/store";
-import { pageHead } from "@/lib/seo";
 import type { Weekday } from "@/lib/types";
 import { cn } from "@/lib/utils";
-
-export const Route = createFileRoute("/_learner/plan")({
-  head: () => pageHead("Learning Plan", "Your adaptive weekly roadmap — goals, daily tasks and priorities updated by the agent."),
-  component: PlanPage,
-});
 
 const DAYS: Weekday[] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const GOALS: Record<number, string[]> = {
@@ -24,7 +19,8 @@ const GOALS: Record<number, string[]> = {
   2: ["Learn graph representations", "Compare BFS and DFS", "Post-test on Python functions"],
 };
 
-function PlanPage() {
+export function PlanPage() {
+  usePageMeta("Learning Plan", "Your adaptive weekly roadmap — goals, daily tasks and priorities updated by the agent.");
   const { tasks, toggleTask, planUpdatedAt, runAgent, markPlanUpdated, materials } = useStore();
   const [week, setWeek] = useState(1);
   const weekTasks = tasks.filter((t) => t.week === week);
@@ -72,9 +68,9 @@ function PlanPage() {
                         <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                           <PriorityBadge priority={t.priority} /> {t.kind} · {t.durationMin} min
                           {t.addedByAgent && <span className="inline-flex items-center gap-1 text-primary"><Sparkles className="size-3" /> Added by agent</span>}
-                          {mat && <Link to="/materials/$docId" params={{ docId: mat.id }} className="text-primary hover:underline">{mat.name}</Link>}
+                          {mat && <Link to={`/materials/${mat.id}`} className="text-primary hover:underline">{mat.name}</Link>}
                           {t.kind === "Practice" && <Link to="/practice" className="text-primary hover:underline">Start practice</Link>}
-                          {t.kind === "Tutor" && <Link to="/tutor" search={{ topic: t.topic }} className="text-primary hover:underline">Open tutor</Link>}
+                          {t.kind === "Tutor" && <Link to={`/tutor?topic=${encodeURIComponent(t.topic)}`} className="text-primary hover:underline">Open tutor</Link>}
                         </div>
                       </div>
                     </li>
@@ -91,7 +87,7 @@ function PlanPage() {
           <SectionCard title="Recommended topics">
             <div className="flex flex-wrap gap-1.5">
               {[...new Set(weekTasks.map((t) => t.topic))].map((t) => (
-                <Link key={t} to="/tutor" search={{ topic: t }} className="rounded-md bg-secondary px-2 py-1 text-xs font-medium text-secondary-foreground hover:bg-accent">{t}</Link>
+                <Link key={t} to={`/tutor?topic=${encodeURIComponent(t)}`} className="rounded-md bg-secondary px-2 py-1 text-xs font-medium text-secondary-foreground hover:bg-accent">{t}</Link>
               ))}
             </div>
           </SectionCard>

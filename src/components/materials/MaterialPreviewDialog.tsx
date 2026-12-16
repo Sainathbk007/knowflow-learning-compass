@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import { ExternalLink, Loader2, MessagesSquare } from "lucide-react";
 
 import { FileTypeIcon, StatusBadge } from "@/components/common";
@@ -57,13 +57,13 @@ export function MaterialPreviewDialog({ material, onOpenChange }: { material: Ma
             <DialogFooter className="gap-2 sm:gap-0">
               {material.status === "Ready" && (
                 <Button asChild variant="outline" onClick={() => onOpenChange(false)}>
-                  <Link to="/tutor" search={{ doc: material.id }}>
+                  <Link to={`/tutor?doc=${encodeURIComponent(material.id)}`}>
                     <MessagesSquare className="size-4" /> Ask the tutor
                   </Link>
                 </Button>
               )}
               <Button asChild onClick={() => onOpenChange(false)}>
-                <Link to="/materials/$docId" params={{ docId: material.id }}>
+                <Link to={`/materials/${material.id}`}>
                   <ExternalLink className="size-4" /> Open details
                 </Link>
               </Button>

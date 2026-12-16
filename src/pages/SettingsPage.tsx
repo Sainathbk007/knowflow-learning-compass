@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
 import { Save } from "lucide-react";
 import { toast } from "sonner";
 
@@ -11,16 +10,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { LANGUAGES } from "@/data/mock";
+import { usePageMeta } from "@/lib/seo";
 import { useStore } from "@/lib/store";
-import { pageHead } from "@/lib/seo";
 import type { Difficulty, Profile, ThemePref } from "@/lib/types";
 
-export const Route = createFileRoute("/_learner/settings")({
-  head: () => pageHead("Profile & Settings", "Manage your learner profile, goals, language, difficulty, notifications and theme."),
-  component: SettingsPage,
-});
-
-function SettingsPage() {
+export function SettingsPage() {
+  usePageMeta("Profile & Settings", "Manage your learner profile, goals, language, difficulty, notifications and theme.");
   const { profile, updateProfile, resetDemo } = useStore();
   const [draft, setDraft] = useState<Profile>(profile);
   const [error, setError] = useState<string | null>(null);

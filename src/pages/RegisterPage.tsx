@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "react-router-dom";
 import { Loader2 } from "lucide-react";
 
 import { DemoNotice } from "@/components/common";
@@ -8,15 +8,11 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { usePageMeta } from "@/lib/seo";
 import { useStore } from "@/lib/store";
-import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/register")({
-  head: () => pageHead("Create account", "Create your Know Flow AI account and get a learning plan built around you."),
-  component: RegisterPage,
-});
-
-function RegisterPage() {
+export function RegisterPage() {
+  usePageMeta("Create account", "Create your Know Flow AI account and get a learning plan built around you.");
   const navigate = useNavigate();
   const { updateProfile } = useStore();
   const [form, setForm] = useState({ name: "", email: "", password: "", agree: false });
@@ -35,7 +31,7 @@ function RegisterPage() {
     setLoading(true);
     await new Promise((r) => setTimeout(r, 700));
     updateProfile({ name: form.name.trim(), email: form.email.trim(), onboarded: false });
-    void navigate({ to: "/onboarding" });
+    navigate("/onboarding");
   };
 
   const field = (id: "name" | "email" | "password", label: string, type = "text", auto?: string) => (

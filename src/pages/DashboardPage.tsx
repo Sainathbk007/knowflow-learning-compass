@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen, CheckCircle2, Clock, Flame, PlayCircle, Sparkles, Target, Trophy } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
@@ -9,13 +9,8 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { recommendations, sampleStats, subjectMastery, weeklyActivity } from "@/data/mock";
 import { greeting } from "@/lib/format";
+import { usePageMeta } from "@/lib/seo";
 import { useStore } from "@/lib/store";
-import { pageHead } from "@/lib/seo";
-
-export const Route = createFileRoute("/_learner/dashboard")({
-  head: () => pageHead("Dashboard", "Your learning progress, competency score, streak and the agent’s next recommendation."),
-  component: DashboardPage,
-});
 
 const tooltipStyle = {
   background: "var(--color-popover)",
@@ -25,7 +20,8 @@ const tooltipStyle = {
   color: "var(--color-popover-foreground)",
 };
 
-function DashboardPage() {
+export function DashboardPage() {
+  usePageMeta("Dashboard", "Your learning progress, competency score, streak and the agent’s next recommendation.");
   const { profile, materials, tasks, toggleTask, quizHistory } = useStore();
   const [hello, setHello] = useState("Welcome back");
   useEffect(() => setHello(greeting()), []);
@@ -69,7 +65,7 @@ function DashboardPage() {
         actions={
           <>
             <Button asChild>
-              <Link to="/tutor" search={{ topic: "Recursion" }}>
+              <Link to="/tutor?topic=Recursion">
                 <Sparkles className="size-4" /> Start focus session
               </Link>
             </Button>
@@ -115,12 +111,12 @@ function DashboardPage() {
           </div>
           <div className="mt-4 grid gap-2">
             <Button asChild>
-              <Link to="/materials/$docId" params={{ docId: "m-python-fundamentals" }}>
+              <Link to="/materials/m-python-fundamentals">
                 <PlayCircle className="size-4" /> Resume reading
               </Link>
             </Button>
             <Button asChild variant="outline">
-              <Link to="/practice" search={{ subject: "Python Programming" }}>Quick practice quiz</Link>
+              <Link to={`/practice?subject=${encodeURIComponent("Python Programming")}`}>Quick practice quiz</Link>
             </Button>
           </div>
         </SectionCard>
@@ -167,7 +163,7 @@ function DashboardPage() {
           <ul className="space-y-1">
             {recent.map((m) => (
               <li key={m.id}>
-                <Link to="/materials/$docId" params={{ docId: m.id }} className="flex items-center gap-3 rounded-lg p-2 transition-colors hover:bg-muted">
+                <Link to={`/materials/${m.id}`} className="flex items-center gap-3 rounded-lg p-2 transition-colors hover:bg-muted">
                   <FileTypeIcon type={m.type} className="size-9" />
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-sm font-medium text-foreground">{m.name}</div>

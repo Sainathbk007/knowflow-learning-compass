@@ -1,17 +1,40 @@
-import { QueryClient } from "@tanstack/react-query";
-import { createRouter, rootRouteId } from "@tanstack/react-router";
+import { render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 
-import { routeTree } from "@/routeTree.gen";
+import { AppRoutes } from "@/App";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { StoreProvider } from "@/lib/store";
 
-// Match routes without running loaders or rendering: loaders may need a server or
-// network the test run lacks, and jsdom never loads the stylesheets React waits on.
+function renderAt(initialEntry: string) {
+  return render(
+    <StoreProvider>
+      <TooltipProvider>
+        <MemoryRouter initialEntries={[initialEntry]}>
+          <AppRoutes />
+        </MemoryRouter>
+      </TooltipProvider>
+    </StoreProvider>,
+  );
+}
+
 describe("App routing", () => {
-  it("matches a page for / instead of falling back to not found", () => {
-    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+  it("redirects / to /dashboard instead of falling back to not found", () => {
+    renderAt("/");
 
-    const matches = router.matchRoutes("/");
+    expect(screen.queryByRole("heading", { name: "Page not found" })).not.toBeInTheDocument();
+    expect(screen.getByText("Overall competency")).toBeInTheDocument();
+  });
 
-    expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
+  it("renders the not found page for unknown routes", () => {
+    renderAt("/does-not-exist");
+
+    expect(screen.getByRole("heading", { name: "Page not found" })).toBeInTheDocument();
+  });
+
+  it("renders material detail routes for valid docId", () => {
+    renderAt("/materials/m-python-fundamentals");
+
+    expect(screen.getByRole("heading", { name: /Python Fundamentals/i })).toBeInTheDocument();
   });
 });

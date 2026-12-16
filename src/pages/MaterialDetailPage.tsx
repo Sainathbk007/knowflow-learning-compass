@@ -1,21 +1,17 @@
 import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ChevronLeft, ChevronRight, ClipboardList, FileQuestion, Loader2, MessagesSquare, RotateCw, WandSparkles } from "lucide-react";
 
 import { EmptyState, FileTypeIcon, PageHeader, SectionCard, StatusBadge } from "@/components/common";
 import { Button } from "@/components/ui/button";
 import { useMaterialUpload } from "@/hooks/use-material-upload";
 import { fileSize, shortDate } from "@/lib/format";
+import { usePageMeta } from "@/lib/seo";
 import { useStore } from "@/lib/store";
-import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/_learner/materials/$docId")({
-  head: () => pageHead("Material details", "Preview a study material, its extracted topics and summary, and send it to the tutor or studio."),
-  component: MaterialDetailPage,
-});
-
-function MaterialDetailPage() {
-  const { docId } = Route.useParams();
+export function MaterialDetailPage() {
+  usePageMeta("Material details", "Preview a study material, its extracted topics and summary, and send it to the tutor or studio.");
+  const { docId } = useParams<{ docId: string }>();
   const { materials } = useStore();
   const { retry } = useMaterialUpload();
   const m = materials.find((x) => x.id === docId);
@@ -46,9 +42,9 @@ function MaterialDetailPage() {
         actions={
           m.status === "Ready" ? (
             <>
-              <Button asChild variant="outline"><Link to="/studio" search={{ doc: m.id }}><WandSparkles className="size-4" /> Generate notes</Link></Button>
-              <Button asChild variant="outline"><Link to="/practice" search={{ subject: m.subject }}><ClipboardList className="size-4" /> Create quiz</Link></Button>
-              <Button asChild><Link to="/tutor" search={{ doc: m.id }}><MessagesSquare className="size-4" /> Ask the tutor</Link></Button>
+              <Button asChild variant="outline"><Link to={`/studio?doc=${encodeURIComponent(m.id)}`}><WandSparkles className="size-4" /> Generate notes</Link></Button>
+              <Button asChild variant="outline"><Link to={`/practice?subject=${encodeURIComponent(m.subject)}`}><ClipboardList className="size-4" /> Create quiz</Link></Button>
+              <Button asChild><Link to={`/tutor?doc=${encodeURIComponent(m.id)}`}><MessagesSquare className="size-4" /> Ask the tutor</Link></Button>
             </>
           ) : m.status === "Failed" ? (
             <Button onClick={() => retry(m)}><RotateCw className="size-4" /> Retry processing</Button>
@@ -96,7 +92,7 @@ function MaterialDetailPage() {
             <SectionCard title="Extracted topics" description="Click a topic to ask the tutor about it">
               <div className="flex flex-wrap gap-2">
                 {m.topics.map((t) => (
-                  <Link key={t} to="/tutor" search={{ doc: m.id, topic: t }} className="rounded-lg border bg-card px-2.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-accent">
+                  <Link key={t} to={`/tutor?doc=${encodeURIComponent(m.id)}&topic=${encodeURIComponent(t)}`} className="rounded-lg border bg-card px-2.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-accent">
                     {t}
                   </Link>
                 ))}

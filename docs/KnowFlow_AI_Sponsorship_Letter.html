@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sponsorship Confirmation Letter — Know Flow AI</title>
+    <style>
+      @page {
+        size: A4 portrait;
+        margin: 13mm 16mm;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+        color: #1e293b;
+        font-size: 12.2px;
+        line-height: 1.48;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .page {
+        position: relative;
+        height: 265mm;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .page-break {
+        page-break-before: always;
+        break-before: page;
+      }
+
+      /* Letterhead */
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #94a3b8;
+        margin-bottom: 14px;
+      }
+
+      .brand {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .brand-main {
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        color: #0f172a;
+        line-height: 1;
+      }
+
+      .brand-sub {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 4px;
+        font-size: 9.5px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        color: #334155;
+      }
+
+      .brand-sub::before,
+      .brand-sub::after {
+        content: "";
+        display: inline-block;
+        width: 24px;
+        height: 1.2px;
+        background: #334155;
+      }
+
+      .company-meta {
+        text-align: right;
+        font-size: 11px;
+        line-height: 1.35;
+      }
+
+      .company-meta .title {
+        font-weight: 800;
+        color: #0f172a;
+        font-size: 12px;
+        letter-spacing: 0.03em;
+      }
+
+      .company-meta .sub {
+        color: #64748b;
+      }
+
+      .date-row {
+        text-align: right;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 10px;
+      }
+
+      .doc-title-block {
+        text-align: center;
+        margin-bottom: 12px;
+      }
+
+      .doc-title {
+        margin: 0;
+        font-size: 21px;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        color: #172554;
+      }
+
+      .doc-project {
+        margin: 3px 0 2px;
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        color: #4f46e5;
+      }
+
+      .doc-subtitle {
+        margin: 0;
+        font-size: 11.5px;
+        color: #475569;
+      }
+
+      .subject {
+        margin: 10px 0 9px;
+        font-size: 12px;
+      }
+
+      .salutation {
+        margin: 0 0 8px;
+        font-weight: 700;
+      }
+
+      p {
+        margin: 0 0 9px;
+        text-align: justify;
+      }
+
+      h2 {
+        margin: 12px 0 6px;
+        font-size: 12.5px;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        color: #172554;
+        text-transform: uppercase;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 10px;
+        font-size: 11.5px;
+      }
+
+      th,
+      td {
+        border: 1px solid #cbd5e1;
+        padding: 5px 10px;
+        text-align: left;
+        vertical-align: middle;
+      }
+
+      th {
+        background-color: #0f172a;
+        color: #ffffff;
+        font-weight: 700;
+      }
+
+      .particulars td:first-child {
+        width: 34%;
+        font-weight: 700;
+        color: #0f172a;
+        background-color: #f8fafc;
+      }
+
+      .team-table td:last-child,
+      .team-table th:last-child {
+        width: 34%;
+      }
+
+      /* Page 2 specific spacing */
+      .page-two p {
+        margin: 0 0 11px;
+        line-height: 1.54;
+      }
+
+      .page-two h2 {
+        margin: 16px 0 7px;
+      }
+
+      .page-two h2:first-of-type {
+        margin-top: 4px;
+      }
+
+      /* Signatory */
+      .signatory-block {
+        margin-top: 34px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+
+      .sig-fields {
+        width: 64%;
+        font-size: 12px;
+        line-height: 2.35;
+      }
+
+      .sig-line {
+        display: inline-block;
+        border-bottom: 1px solid #334155;
+        min-width: 210px;
+        height: 14px;
+        vertical-align: baseline;
+      }
+
+      .sig-line-short {
+        min-width: 155px;
+      }
+
+      .stamp-box {
+        text-align: right;
+        font-weight: 800;
+        font-size: 13px;
+        color: #172554;
+        line-height: 1.25;
+        padding-bottom: 18px;
+      }
+
+      .contact-strip {
+        margin-top: 34px;
+        padding-top: 10px;
+        border-top: 1px solid #e2e8f0;
+        text-align: center;
+        font-size: 10.5px;
+        color: #64748b;
+      }
+
+      .footer {
+        margin-top: auto;
+        padding-top: 8px;
+        text-align: center;
+        font-size: 9.5px;
+        letter-spacing: 0.08em;
+        color: #94a3b8;
+        text-transform: uppercase;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- PAGE 1 -->
+    <section class="page">
+      <header class="header">
+        <div class="brand">
+          <div class="brand-main">TECHWAVE</div>
+          <div class="brand-sub">VENTURES</div>
+        </div>
+        <div class="company-meta">
+          <div class="title">TECHWAVE VENTURES</div>
+          <div class="sub">Private Limited</div>
+          <div class="sub">Company Contact: 8446270963</div>
+        </div>
+      </header>
+
+      <div class="date-row">Date: 23 September 2026</div>
+
+      <div class="doc-title-block">
+        <h1 class="doc-title">SPONSORSHIP CONFIRMATION LETTER</h1>
+        <div class="doc-project">KNOW FLOW AI</div>
+        <div class="doc-subtitle">Agentic Personalized Learning Platform</div>
+      </div>
+
+      <div class="subject">
+        <strong>Subject:</strong> Formal Confirmation of Sponsorship for the Final-Year Engineering Project &ldquo;Know Flow AI&rdquo;
+      </div>
+
+      <p class="salutation">To Whom It May Concern,</p>
+
+      <p>
+        This letter serves as formal and official confirmation that TechWave Ventures Private Limited (hereinafter referred to as the
+        &ldquo;Company&rdquo;) has agreed to sponsor the final-year engineering project titled &ldquo;Know Flow AI &mdash; Agentic
+        Personalized Learning Platform&rdquo;, which is being undertaken and developed by the student team identified herein.
+      </p>
+
+      <p>
+        The Company hereby confirms its sponsorship and associated project support for Know Flow AI in connection with the
+        students&rsquo; final-year academic requirements. The sponsorship is intended to provide the student team with an industry
+        association and appropriate support in relation to the development, documentation, demonstration, and academic presentation of
+        the said project, subject to the mutually agreed scope and applicable institutional requirements.
+      </p>
+
+      <p>
+        Know Flow AI is conceived as an AI-powered adaptive learning and competency development platform driven by one unified
+        autonomous learning agent. The platform encompasses study material ingestion and topic extraction (PDF, DOCX, PPTX, TXT, and
+        images), source-cited AI tutoring, multi-format educational content generation, adaptive practice and assessments, knowledge-gap
+        analytics and competency tracking, and personalized weekly learning plan updates.
+      </p>
+
+      <h2>PROJECT TEAM</h2>
+      <table class="team-table">
+        <thead>
+          <tr>
+            <th>Student Name</th>
+            <th>Roll Number</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Sainath Kalyanakr</td>
+            <td>4201051</td>
+          </tr>
+          <tr>
+            <td>Sameer Khandare</td>
+            <td>4201060</td>
+          </tr>
+          <tr>
+            <td>Jay Kolate</td>
+            <td>4201046</td>
+          </tr>
+          <tr>
+            <td>Arnav Dhage</td>
+            <td>4201022</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>PROJECT PARTICULARS</h2>
+      <table class="particulars">
+        <tbody>
+          <tr>
+            <td>Project Title</td>
+            <td>Know Flow AI &mdash; Agentic Personalized Learning Platform</td>
+          </tr>
+          <tr>
+            <td>Project Type</td>
+            <td>Final-Year Engineering Project</td>
+          </tr>
+          <tr>
+            <td>Project Domain</td>
+            <td>EdTech / Artificial Intelligence / Adaptive Learning / Agentic AI</td>
+          </tr>
+          <tr>
+            <td>Sponsoring Organization</td>
+            <td>TechWave Ventures Private Limited</td>
+          </tr>
+          <tr>
+            <td>Sponsorship Date</td>
+            <td>23 September 2026</td>
+          </tr>
+          <tr>
+            <td>Team Contact</td>
+            <td>7028283007</td>
+          </tr>
+          <tr>
+            <td>Company Contact</td>
+            <td>8446270963</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <footer class="footer">
+        TECHWAVE VENTURES PRIVATE LIMITED &nbsp;&nbsp;&middot;&nbsp;&nbsp; EDTECH &nbsp;&nbsp;&middot;&nbsp;&nbsp; KNOW FLOW AI &nbsp;&nbsp;&middot;&nbsp;&nbsp; SPONSORSHIP CONFIRMATION
+      </footer>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section class="page page-two page-break">
+      <header class="header">
+        <div class="brand">
+          <div class="brand-main">TECHWAVE</div>
+          <div class="brand-sub">VENTURES</div>
+        </div>
+        <div class="company-meta">
+          <div class="title">TECHWAVE VENTURES</div>
+          <div class="sub">Private Limited</div>
+          <div class="sub">Company Contact: 8446270963</div>
+        </div>
+      </header>
+
+      <h2>SCOPE AND NATURE OF SPONSORSHIP</h2>
+      <p>
+        The sponsorship confirmed under this letter relates specifically to the above-mentioned academic project and its development by
+        the identified student team. Subject to mutual understanding between the Company, the student team, and the concerned academic
+        institution, the Company may provide appropriate industry-oriented guidance, project-related inputs, technical or
+        developmental support, and/or other agreed resources relevant to the successful execution and presentation of the project.
+      </p>
+      <p>
+        The precise nature, extent, value, duration, or other commercial or operational terms of any sponsorship benefits, resources,
+        services, or financial contribution, where applicable, shall be governed by a separate written understanding, agreement, purchase
+        order, or other duly authorized document executed by the relevant parties. This letter is intended to record the Company&rsquo;s
+        confirmation of sponsorship and shall not, by itself, be construed as establishing terms that have not been separately agreed in
+        writing.
+      </p>
+
+      <h2>PURPOSE AND OFFICIAL USE</h2>
+      <p>
+        This confirmation is issued at the request of the project team for submission to the concerned educational institution, project
+        guide, department, examination authority, or other authorized academic body, as evidence that TechWave Ventures Private Limited
+        has agreed to sponsor the Know Flow AI final-year project.
+      </p>
+      <p>
+        This letter is issued specifically in relation to the Know Flow AI project and the student team named herein. It does not
+        constitute an offer of employment, internship appointment, partnership, joint venture, agency, investment commitment, or any
+        other commercial relationship between the Company and the students unless separately agreed and documented in writing.
+      </p>
+
+      <h2>FINAL CONFIRMATION</h2>
+      <p>
+        Accordingly, TechWave Ventures Private Limited hereby confirms its sponsorship of the Know Flow AI final-year engineering
+        project undertaken by <strong>Sainath Kalyanakr, Sameer Khandare, Jay Kolate, and Arnav Dhage</strong>, subject to the
+        applicable academic requirements and any mutually agreed terms governing the sponsorship.
+      </p>
+      <p>
+        The Company wishes the project team success in the development, implementation, demonstration, and academic evaluation of
+        Know Flow AI.
+      </p>
+
+      <h2>AUTHORIZED SIGNATORY</h2>
+      <p>
+        For and on behalf of TechWave Ventures Private Limited, the undersigned confirms the sponsorship stated in this letter.
+      </p>
+
+      <div class="signatory-block">
+        <div class="sig-fields">
+          <div>Signature: <span class="sig-line"></span></div>
+          <div>Name: <span class="sig-line"></span></div>
+          <div>Designation: <span class="sig-line"></span></div>
+          <div>Date: 23 September 2026</div>
+          <div>Company Stamp (if applicable): <span class="sig-line sig-line-short"></span></div>
+        </div>
+        <div class="stamp-box">
+          TECHWAVE<br />VENTURES
+        </div>
+      </div>
+
+      <div class="contact-strip">Company Contact: 8446270963 &nbsp;|&nbsp; Project Team Contact: 7028283007</div>
+
+      <footer class="footer">
+        TECHWAVE VENTURES PRIVATE LIMITED &nbsp;&nbsp;&middot;&nbsp;&nbsp; EDTECH &nbsp;&nbsp;&middot;&nbsp;&nbsp; KNOW FLOW AI &nbsp;&nbsp;&middot;&nbsp;&nbsp; SPONSORSHIP CONFIRMATION
+      </footer>
+    </section>
+  </body>
+</html>

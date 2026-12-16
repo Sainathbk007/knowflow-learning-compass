@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { useSearchParams } from "react-router-dom";
 import { BookOpen, FileText, Lightbulb, ListChecks, MessageSquarePlus, Send, Sparkles } from "lucide-react";
 
 import { AgentAvatar } from "@/components/agent/Agent";
@@ -10,19 +10,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { initialConversations } from "@/data/mock";
 import { useTutorChat } from "@/hooks/use-tutor-chat";
+import { usePageMeta } from "@/lib/seo";
 import { useStore, uid } from "@/lib/store";
-import { pageHead } from "@/lib/seo";
 import type { Citation, Conversation } from "@/lib/types";
 import { cn } from "@/lib/utils";
-
-export const Route = createFileRoute("/_learner/tutor")({
-  validateSearch: (s: Record<string, unknown>): { doc?: string | undefined; topic?: string | undefined } => ({
-    doc: typeof s["doc"] === "string" ? s["doc"] : undefined,
-    topic: typeof s["topic"] === "string" ? s["topic"] : undefined,
-  }),
-  head: () => pageHead("AI Tutor", "Ask questions about your study materials and get explanations cited to the exact page."),
-  component: TutorPage,
-});
 
 const SUGGESTED = [
   "Explain recursion with a simple example",
@@ -31,11 +22,15 @@ const SUGGESTED = [
   "Compare TCP and UDP",
 ];
 
-function TutorPage() {
-  const search = Route.useSearch();
+export function TutorPage() {
+  usePageMeta("AI Tutor", "Ask questions about your study materials and get explanations cited to the exact page.");
+  const [searchParams] = useSearchParams();
+  const searchDoc = searchParams.get("doc") ?? undefined;
+  const searchTopic = searchParams.get("topic") ?? undefined;
+
   const { materials } = useStore();
   const ready = materials.filter((m) => m.status === "Ready");
-  const [docId, setDocId] = useState<string>(search.doc && ready.some((m) => m.id === search.doc) ? search.doc : "all");
+  const [docId, setDocId] = useState<string>(searchDoc && ready.some((m) => m.id === searchDoc) ? searchDoc : "all");
   const scope = ready.find((m) => m.id === docId) ?? null;
 
   const [conversations, setConversations] = useState<Conversation[]>(initialConversations);
@@ -71,18 +66,18 @@ function TutorPage() {
   };
 
   // Deep link from a topic: open a fresh thread and ask about it once.
-  const asked = useRef(false);
+  const askedTopic = useRef<string | undefined>(undefined);
   useEffect(() => {
-    if (search.topic && !asked.current) {
-      asked.current = true;
-      const c: Conversation = { id: uid(), title: search.topic, updatedAt: new Date().toISOString(), messages: [] };
+    if (searchTopic && askedTopic.current !== searchTopic) {
+      askedTopic.current = searchTopic;
+      const c: Conversation = { id: uid(), title: searchTopic, updatedAt: new Date().toISOString(), messages: [] };
       setConversations((cs) => [c, ...cs]);
       setActiveId(c.id);
       setMessages([]);
-      setTimeout(() => void send(`Explain ${search.topic}`), 0);
+      setTimeout(() => void send(`Explain ${searchTopic}`), 0);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [search.topic]);
+  }, [searchTopic]);
 
   const citations = useMemo(() => {
     const seen = new Set<string>();

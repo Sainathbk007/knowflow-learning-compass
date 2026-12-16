@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "react-router-dom";
 import { ExternalLink, Eye, FolderOpen, LayoutGrid, List, MoreVertical, RotateCw, Search, Trash2, UploadCloud } from "lucide-react";
 import { toast } from "sonner";
 
@@ -13,19 +13,15 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useMaterialUpload } from "@/hooks/use-material-upload";
 import { fileSize } from "@/lib/format";
+import { usePageMeta } from "@/lib/seo";
 import { useStore } from "@/lib/store";
-import { pageHead } from "@/lib/seo";
 import type { FileKind, Material, MaterialStatus } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/_learner/materials/")({
-  head: () => pageHead("My Materials", "Upload and organise PDFs, slides, notes and images. The agent extracts topics and summaries."),
-  component: MaterialsPage,
-});
-
 const ACCEPT = ".pdf,.docx,.pptx,.txt,.png,.jpg,.jpeg,.webp";
 
-function MaterialsPage() {
+export function MaterialsPage() {
+  usePageMeta("My Materials", "Upload and organise PDFs, slides, notes and images. The agent extracts topics and summaries.");
   const { materials, deleteMaterial } = useStore();
   const { upload, retry } = useMaterialUpload();
   const navigate = useNavigate();
@@ -63,7 +59,7 @@ function MaterialsPage() {
         <DropdownMenuItem onSelect={() => setPreview(m)}>
           <Eye className="size-4" /> Preview
         </DropdownMenuItem>
-        <DropdownMenuItem onSelect={() => void navigate({ to: "/materials/$docId", params: { docId: m.id } })}>
+        <DropdownMenuItem onSelect={() => navigate(`/materials/${m.id}`)}>
           <ExternalLink className="size-4" /> Open
         </DropdownMenuItem>
         {m.status === "Failed" && (
@@ -161,7 +157,7 @@ function MaterialsPage() {
                 <div className="flex items-start gap-3">
                   <FileTypeIcon type={m.type} />
                   <div className="min-w-0 flex-1">
-                    <Link to="/materials/$docId" params={{ docId: m.id }} className="line-clamp-2 text-sm font-semibold text-foreground hover:text-primary">
+                    <Link to={`/materials/${m.id}`} className="line-clamp-2 text-sm font-semibold text-foreground hover:text-primary">
                       {m.name}
                     </Link>
                     <div className="mt-0.5 text-xs text-muted-foreground">
@@ -224,7 +220,7 @@ function MaterialsPage() {
                       <div className="flex items-center gap-3">
                         <FileTypeIcon type={m.type} className="size-8" />
                         <div className="min-w-0">
-                          <Link to="/materials/$docId" params={{ docId: m.id }} className="block truncate font-medium text-foreground hover:text-primary">{m.name}</Link>
+                          <Link to={`/materials/${m.id}`} className="block truncate font-medium text-foreground hover:text-primary">{m.name}</Link>
                           <div className="text-xs text-muted-foreground">{m.subject}</div>
                         </div>
                       </div>

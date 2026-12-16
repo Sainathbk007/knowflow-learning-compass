@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import { ArrowUpRight, Send } from "lucide-react";
 
 import { AgentAvatar } from "@/components/agent/Agent";
@@ -73,7 +73,7 @@ export function AskKnowFlowSheet() {
           <div className="flex items-center justify-between gap-2">
             <DemoNotice>Demo mode: answers come from a built-in sample knowledge base.</DemoNotice>
             <Button asChild variant="link" size="sm" className="shrink-0 px-0" onClick={() => setAskOpen(false)}>
-              <Link to="/tutor" search={{}}>
+              <Link to="/tutor">
                 Full tutor <ArrowUpRight className="size-3.5" />
               </Link>
             </Button>

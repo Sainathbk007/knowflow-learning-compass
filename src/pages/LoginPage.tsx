@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "react-router-dom";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -8,14 +8,10 @@ import { AuthLayout } from "@/components/layout/AuthLayout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { pageHead } from "@/lib/seo";
+import { usePageMeta } from "@/lib/seo";
 
-export const Route = createFileRoute("/login")({
-  head: () => pageHead("Sign in", "Sign in to Know Flow AI to continue your personalized learning plan."),
-  component: LoginPage,
-});
-
-function LoginPage() {
+export function LoginPage() {
+  usePageMeta("Sign in", "Sign in to Know Flow AI to continue your personalized learning plan.");
   const navigate = useNavigate();
   const [email, setEmail] = useState("aarav.sharma@example.com");
   const [password, setPassword] = useState("");
@@ -31,7 +27,7 @@ function LoginPage() {
     await new Promise((r) => setTimeout(r, 700));
     setLoading(false);
     toast.success("Welcome back!");
-    void navigate({ to: "/dashboard" });
+    navigate("/dashboard");
   };
 
   return (

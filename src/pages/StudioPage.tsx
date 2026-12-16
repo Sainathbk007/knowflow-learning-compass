@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { useSearchParams } from "react-router-dom";
 import {
   BookText,
   Check,
@@ -28,20 +28,11 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { LANGUAGES } from "@/data/mock";
+import { usePageMeta } from "@/lib/seo";
 import { useStore } from "@/lib/store";
-import { pageHead } from "@/lib/seo";
 import type { Difficulty } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { CONTENT_FORMATS, generateContent, type ContentConfig, type ContentFormat } from "@/services/agent";
-
-export const Route = createFileRoute("/_learner/studio")({
-  validateSearch: (s: Record<string, unknown>): { doc?: string | undefined; topic?: string | undefined } => ({
-    doc: typeof s["doc"] === "string" ? s["doc"] : undefined,
-    topic: typeof s["topic"] === "string" ? s["topic"] : undefined,
-  }),
-  head: () => pageHead("Content Studio", "Turn your materials into summaries, notes, flashcards, FAQs, question banks and more."),
-  component: StudioPage,
-});
 
 const FORMAT_ICONS: Record<ContentFormat, typeof BookText> = {
   Summary: ScrollText,
@@ -55,16 +46,20 @@ const FORMAT_ICONS: Record<ContentFormat, typeof BookText> = {
   Reports: FileBarChart,
 };
 
-function StudioPage() {
-  const search = Route.useSearch();
+export function StudioPage() {
+  usePageMeta("Content Studio", "Turn your materials into summaries, notes, flashcards, FAQs, question banks and more.");
+  const [searchParams] = useSearchParams();
+  const searchDoc = searchParams.get("doc") ?? undefined;
+  const searchTopic = searchParams.get("topic") ?? undefined;
+
   const { materials, runAgent } = useStore();
   const ready = materials.filter((m) => m.status === "Ready");
-  const initialDoc = ready.find((m) => m.id === search.doc) ?? ready[0];
+  const initialDoc = ready.find((m) => m.id === searchDoc) ?? ready[0];
 
   const [format, setFormat] = useState<ContentFormat>("Summary");
   const [docId, setDocId] = useState(initialDoc?.id ?? "");
   const doc = ready.find((m) => m.id === docId);
-  const [topic, setTopic] = useState(search.topic ?? initialDoc?.topics[0] ?? "");
+  const [topic, setTopic] = useState(searchTopic ?? initialDoc?.topics[0] ?? "");
   const [language, setLanguage] = useState("English");
   const [tone, setTone] = useState("Friendly");
   const [audience, setAudience] = useState("University students");

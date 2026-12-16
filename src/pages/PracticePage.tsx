@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 
 import { AgentWorkingCard } from "@/components/agent/Agent";
@@ -7,23 +7,18 @@ import { PageHeader } from "@/components/common";
 import { QuizResults } from "@/components/practice/QuizResults";
 import { QuizRunner } from "@/components/practice/QuizRunner";
 import { QuizSetup } from "@/components/practice/QuizSetup";
+import { usePageMeta } from "@/lib/seo";
 import { useStore, uid } from "@/lib/store";
-import { pageHead } from "@/lib/seo";
 import type { QuizAnswer, QuizQuestion, QuizResult } from "@/lib/types";
 import { evaluateQuiz, generateQuiz, type QuizConfig } from "@/services/agent";
 
-export const Route = createFileRoute("/_learner/practice")({
-  validateSearch: (s: Record<string, unknown>): { subject?: string | undefined } => ({
-    subject: typeof s["subject"] === "string" ? s["subject"] : undefined,
-  }),
-  head: () => pageHead("Practice & Assessments", "Generate adaptive quizzes, answer questions and see topic-wise results with explanations."),
-  component: PracticePage,
-});
-
 type Stage = "setup" | "generating" | "taking" | "evaluating" | "results";
 
-function PracticePage() {
-  const search = Route.useSearch();
+export function PracticePage() {
+  usePageMeta("Practice & Assessments", "Generate adaptive quizzes, answer questions and see topic-wise results with explanations.");
+  const [searchParams] = useSearchParams();
+  const defaultSubject = searchParams.get("subject") ?? undefined;
+
   const { runAgent, addQuizResult, addTasks, notify, markPlanUpdated } = useStore();
   const [stage, setStage] = useState<Stage>("setup");
   const [config, setConfig] = useState<QuizConfig | null>(null);
@@ -86,7 +81,7 @@ function PracticePage() {
   return (
     <>
       <PageHeader title="Practice & Assessments" description="Generate a quiz, take it, and let the agent evaluate your answers and update your competencies." />
-      {stage === "setup" && <QuizSetup defaultSubject={search.subject} onStart={start} />}
+      {stage === "setup" && <QuizSetup defaultSubject={defaultSubject} onStart={start} />}
       {stage === "generating" && <div className="mx-auto max-w-lg"><AgentWorkingCard action="Quiz generation" /></div>}
       {stage === "taking" && config && <QuizRunner questions={questions} subject={config.subject} onSubmit={submit} onCancel={() => setStage("setup")} />}
       {stage === "evaluating" && <div className="mx-auto max-w-lg"><AgentWorkingCard action="Quiz evaluation" /></div>}

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { toast } from "sonner";
 
@@ -10,19 +10,15 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Slider } from "@/components/ui/slider";
 import { Textarea } from "@/components/ui/textarea";
 import { LANGUAGES, SUBJECTS } from "@/data/mock";
+import { usePageMeta } from "@/lib/seo";
 import { useStore } from "@/lib/store";
-import { pageHead } from "@/lib/seo";
 import type { Difficulty } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/onboarding")({
-  head: () => pageHead("Get started", "Tell Know Flow AI what you are learning so the agent can build your first plan."),
-  component: OnboardingPage,
-});
-
 const STEPS = ["Subjects", "Your level", "Study rhythm"];
 
-function OnboardingPage() {
+export function OnboardingPage() {
+  usePageMeta("Get started", "Tell Know Flow AI what you are learning so the agent can build your first plan.");
   const navigate = useNavigate();
   const { profile, updateProfile, runAgent, notify } = useStore();
   const [step, setStep] = useState(0);
@@ -38,7 +34,7 @@ function OnboardingPage() {
   const finish = async () => {
     setFinishing(true);
     updateProfile({ subjects, goals, difficulty, language, dailyTargetMin: minutes, onboarded: true });
-    void navigate({ to: "/dashboard" });
+    navigate("/dashboard");
     await runAgent("Building your first learning plan", "Onboarding", [
       "Reading your goals",
       "Mapping subjects to topics",
@@ -155,7 +151,7 @@ function OnboardingPage() {
             )}
           </div>
         </div>
-        <button type="button" onClick={() => void navigate({ to: "/dashboard" })} className="mx-auto mt-6 block text-xs text-muted-foreground hover:text-foreground">
+        <button type="button" onClick={() => navigate("/dashboard")} className="mx-auto mt-6 block text-xs text-muted-foreground hover:text-foreground">
           Skip for now
         </button>
       </main>
